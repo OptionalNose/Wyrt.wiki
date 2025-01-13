@@ -89,7 +89,7 @@ macro print<fmt: []const u8> &PrintFnType<fmt>
 }
 ```
 
-And Function Attributes:
+Function Attributes:
 ```
 var stdout: void;
 
@@ -97,6 +97,8 @@ fn puts(str: []const u8) usize
 #clobber(stdout)
 #precond(str.ptr != null)
 #postcond(#return == str.len)
-{ #extern }
+#extern;
 ```
+And auto-generated, human-readable interface files (a la C headers, but you don't have to make edits in two places, and it is not just simply copy-paste).
+
 
