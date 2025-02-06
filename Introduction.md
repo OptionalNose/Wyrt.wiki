@@ -64,3 +64,27 @@ Once some more work has been done on the language, you would also be able to cre
 to represent Memory Mapped IO.
 
 `&var` will implicitly cast into `&const` and `&abyss` but `&const` and `&abyss` cannot cast into each other or `&var`.
+
+Arrays can be declared with either an explicit or implicit (if initializer is present) length:
+```
+var foo: [4]u64;
+const bar: [_]u64 = {1, 2, 3, 5};
+```
+
+Taking the address of an array results in a slice (ptr + len):
+```
+fn foo(a: []const u8) u8;
+fn main() u8
+{
+        const bar: [_]u8 = {1, 2, 3, 4, 5};
+        return foo(&bar);
+}
+```
+
+Slices can be constant, variable, or abyssal.
+
+In terms of ABI, Slices are treated as two separate function arguments, so that the following are equivalent:
+```
+fn memcpy(dest: &abyss u8, src: &const u8, count: u64) &abyss u8;
+fn memcpy(dest: &abyss u8, src: []const u8) &abyss u8;
+```
