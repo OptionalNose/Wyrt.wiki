@@ -60,8 +60,7 @@ fn foo(a: &const u8, b: &var u8, c: &abyss u8) void
 You can use it, like we do here, as an output-only function argument
 that does not need to be in any particular state before the function call
 (you'd want to use this for an initialization function, for instance).
-Once some more work has been done on the language, you would also be able to create `abyss` variables
-to represent Memory Mapped IO.
+They will also be useful for Memory Mapped IO once integer-to-pointer conversions are implemented.
 
 `&var` will implicitly cast into `&const` and `&abyss` but `&const` and `&abyss` cannot cast into each other or `&var`.
 
