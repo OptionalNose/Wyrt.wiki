@@ -4,13 +4,8 @@ type Foo = u8;
 type Bar = Foo;
 ```
 
-Aggregate Types:
+Other Aggregate and Enumeration Types:
 ```
-type Foo = struct {
-    tag: FooTag,
-    data: FooData,
-};
-
 type FooTag = enum(u8) {
     signed,
     unsigned,
