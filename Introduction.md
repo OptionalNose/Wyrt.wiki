@@ -87,3 +87,21 @@ In terms of ABI, Slices are treated as two separate function arguments, so that 
 fn memcpy(dest: &abyss u8, src: &const u8, count: u64) &abyss u8;
 fn memcpy(dest: &abyss u8, src: []const u8) &abyss u8;
 ```
+
+There are also struct types
+```
+fn foo(args: struct{x: u8, y:u8,})
+{
+        return args.x - args.y;
+}
+
+fn main()
+{
+        const args: struct{x: u8, y:u8,} = _{.x = 2, .y = 5};
+        return foo(args);
+}
+```
+Structs have the same ABI as C-structs
+
+Structs with fields with the same names and types in the same order are equivalent.
+Structs with fields with different names but the same types in the same order are compatible and are able to cast into each other.
