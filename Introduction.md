@@ -1,11 +1,18 @@
-The Language is Very Skeletal at this point, so for now the first program to write is:
+The first program, is, as always:
 ```
+fn cputs(str: &const u8) i32
+#extern("puts")
+
 fn main() u8
 {
+    discard cputs(c"Hello, World!");
     return 0;
 }
 ```
 This does what you would expect.
+
+(The 'discard' keyword discards the return value of cputs)
+
 Functions take the form of `fn name([arg_name: arg_type,]) return_type { body }`
 
 We have variables:
@@ -105,3 +112,15 @@ Structs have the same ABI as C-structs
 
 Structs with fields with the same names and types in the same order are equivalent.
 Structs with fields with different names but the same types in the same order are compatible and are able to cast into each other.
+
+You can declare an external function:
+```
+fn printstr(str: &const u8)
+#extern("puts")
+```
+
+There are Three (3) types of String Literals:
+
+* Normal String literals: "hello". These are slices where the character at [len - 1] is the last character of the string
+* ZString Literals: z"hello". These are null-terminated slices where the character at [len - 1] is a null-terminator ('\0')
+* CString Literals: c"hello". These are null-terminated pointers (i.e. identical to strings in C)
