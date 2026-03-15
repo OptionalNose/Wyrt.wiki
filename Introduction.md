@@ -135,3 +135,20 @@ typedef Bar = u64
 typedef Baz = u64
 ```
 Typedef'd types are distinct from each other and will not coerce into one another (i.e. a Bar cannot implicitly turn into a Baz value) or into their backing type. However, they can be coerced from their backing type (i.e. `const bar: Bar = 5;` is valid).
+
+## If Statements
+```
+if(<condition>) {
+...
+} else if(<condition>) {
+...
+} else {
+...
+}
+
+if(<declaration>; <condition>)
+if(<declaration>;)
+```
+If-Statements can have both Declarations and Conditions.
+Declarations are the same as normal variable declarations and are scoped to the If-Statement.
+The variable declared can be used in the Condition; or, if the Condition is omitted, the value of the Declaration is implicitly the Condition.
