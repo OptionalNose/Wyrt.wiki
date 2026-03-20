@@ -97,6 +97,16 @@ fn memcpy(dest: &abyss u8, src: &const u8, count: u64) &abyss u8;
 fn memcpy(dest: &abyss u8, src: []const u8) &abyss u8;
 ```
 
+## Pointers to Arrays of Unknown Length (PAUL)
+```
+const arr: [4]u16 = {8, 5, 7, 1};
+var ptr: &const [_]u16 = &arr;
+
+ptr += 1;
+return ptr[2];
+```
+The above code sample returns the value `1`. PAULs are the only type that would be allowed pointer arithmetic.
+
 ## Struct Types
 ```
 fn foo(args: struct{x: u8, y:u8,})
