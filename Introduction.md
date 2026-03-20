@@ -105,7 +105,7 @@ var ptr: &const [_]u16 = &arr;
 ptr += 1;
 return ptr[2];
 ```
-The above code sample returns the value `1`. PAULs are the only type that would be allowed pointer arithmetic.
+The above code sample returns the value `1`. PAULs are the only type that are allowed pointer arithmetic.
 
 ## Struct Types
 ```
