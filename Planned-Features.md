@@ -7,16 +7,6 @@ const foo: Foo = 7;
 const bar: Bar = foo;
 ```
 
-## Pointers to Arrays of Unknown Length (PAUL)
-```
-const arr: [4]u16 = {8, 5, 7, 1};
-var ptr: &const [_]u16 = (&arr).ptr;
-
-ptr += 1;
-return ptr[2];
-```
-The above code sample would return the value `1`. PAULs would be the only type that would be allowed pointer arithmetic.
-
 ## Unions, Enums, and Namespaces:
 ```
 type FooTag = enum(u8) {
