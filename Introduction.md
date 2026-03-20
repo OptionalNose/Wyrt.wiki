@@ -98,6 +98,7 @@ fn memcpy(dest: &abyss u8, src: []const u8) &abyss u8;
 ```
 
 ## Pointers to Arrays of Unknown Length (PAUL)
+You can have a Pointer to an Array of Unknown Length (or what some other languages call a 'multi-item pointer')
 ```
 const arr: [4]u16 = {8, 5, 7, 1};
 var ptr: &const [_]u16 = &arr;
